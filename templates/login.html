@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Login · JobTrack{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="eyebrow">WELCOME BACK</div><h1>Sign in to JobTrack</h1>
+  <p class="muted">Keep your job search organized.</p>
+  <form method="post">
+    <label>Email address</label><input type="email" name="email" required placeholder="you@example.com">
+    <label>Password</label><input type="password" name="password" required placeholder="Your password">
+    <button class="btn primary full" type="submit">Login</button>
+  </form>
+  <p class="auth-foot">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+</section>
+{% endblock %}

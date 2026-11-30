@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Register · JobTrack{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="eyebrow">GET STARTED</div><h1>Create your account</h1>
+  <p class="muted">One place for every opportunity.</p>
+  <form method="post">
+    <label>Full name</label><input name="name" required maxlength="100" placeholder="Your name">
+    <label>Email address</label><input type="email" name="email" required placeholder="you@example.com">
+    <label>Password <small>(at least 8 characters)</small></label><input type="password" name="password" minlength="8" required>
+    <button class="btn primary full" type="submit">Create account</button>
+  </form>
+  <p class="auth-foot">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</section>
+{% endblock %}

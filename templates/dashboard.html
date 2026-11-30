@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block title %}Dashboard · JobTrack{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow">YOUR CAREER WORKSPACE</div><h1>Application dashboard</h1><p class="muted">A clear view of your job search progress.</p></div>
+  <a class="btn primary" href="{{ url_for('new_application') }}">＋ Add application</a>
+</div>
+<div class="stats-grid">
+  <div class="stat-card"><span>Total applications</span><strong>{{ stats.total or 0 }}</strong></div>
+  <div class="stat-card"><span>Applied</span><strong>{{ stats.applied or 0 }}</strong></div>
+  <div class="stat-card"><span>Interviews</span><strong>{{ stats.interviews or 0 }}</strong></div>
+  <div class="stat-card"><span>Offers</span><strong>{{ stats.offers or 0 }}</strong></div>
+</div>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Your applications</h2><p class="muted">Search, review and update your opportunities.</p></div></div>
+  <form class="filters" method="get">
+    <input name="q" value="{{ search }}" placeholder="Search company, role or location">
+    <select name="status"><option value="">All statuses</option>{% for s in statuses %}<option value="{{ s }}" {% if selected_status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+    <button class="btn secondary" type="submit">Filter</button>
+    <a class="btn ghost" href="{{ url_for('dashboard') }}">Clear</a>
+  </form>
+  {% if applications %}
+  <div class="table-wrap"><table><thead><tr><th>Company / Role</th><th>Location</th><th>Status</th><th>Applied</th><th>Actions</th></tr></thead>
+  <tbody>{% for item in applications %}<tr>
+    <td><a class="company-link" href="{{ url_for('application_detail', app_id=item.id) }}">{{ item.company }}</a><div class="muted small">{{ item.role }}</div></td>
+    <td>{{ item.location or '—' }}</td><td><span class="status {{ item.status|lower }}">{{ item.status }}</span></td>
+    <td>{{ item.applied_date or '—' }}</td>
+    <td class="actions"><a href="{{ url_for('edit_application', app_id=item.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('delete_application', app_id=item.id) }}" class="inline delete-form"><button class="link danger-text" type="submit">Delete</button></form></td>
+  </tr>{% endfor %}</tbody></table></div>
+  {% else %}<div class="empty"><div class="empty-icon">✦</div><h3>No applications yet</h3><p class="muted">Add your first opportunity to start tracking your progress.</p><a class="btn primary" href="{{ url_for('new_application') }}">Add your first application</a></div>{% endif %}
+</section>
+{% endblock %}

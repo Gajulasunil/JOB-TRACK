@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}{{ page_title }} · JobTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">APPLICATION DETAILS</div><h1>{{ page_title }}</h1><p class="muted">Keep the important details together.</p></div><a class="btn ghost" href="{{ url_for('dashboard') }}">← Back</a></div>
+<section class="panel form-panel">
+<form method="post" class="application-form">
+  <div class="form-grid">
+    <div><label>Company name *</label><input name="company" required value="{{ application.get('company','') }}"></div>
+    <div><label>Job role *</label><input name="role" required value="{{ application.get('role','') }}" placeholder="e.g. Python Developer"></div>
+    <div><label>Location</label><input name="location" value="{{ application.get('location','') }}" placeholder="e.g. Hyderabad / Remote"></div>
+    <div><label>Job type</label><select name="job_type">{% for t in ['Full-time','Internship','Part-time','Contract','Remote'] %}<option {% if application.get('job_type','Full-time') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></div>
+    <div><label>Application status</label><select name="status">{% for s in statuses %}<option value="{{ s }}" {% if application.get('status','Saved') == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+    <div><label>Applied date</label><input type="date" name="applied_date" value="{{ application.get('applied_date') or '' }}"></div>
+    <div><label>Interview date</label><input type="date" name="interview_date" value="{{ application.get('interview_date') or '' }}"></div>
+    <div><label>Job posting URL</label><input type="url" name="job_url" value="{{ application.get('job_url','') }}" placeholder="https://..."></div>
+  </div>
+  <label>Notes</label><textarea name="notes" rows="5" placeholder="Contact person, preparation notes, follow-up...">{{ application.get('notes','') }}</textarea>
+  <div class="form-actions"><button class="btn primary" type="submit">Save application</button><a class="btn ghost" href="{{ url_for('dashboard') }}">Cancel</a></div>
+</form></section>
+{% endblock %}
